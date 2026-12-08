@@ -7,11 +7,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Open for contributors
-- Retirement certificate viewer (`/certificates/:id`)
-- `docker-compose.yml` for local PostgreSQL
-- `deploy-testnet.sh` implementation
-- Mobile-responsive layout
+### Planned
+- Mainnet Soroban contract deployment & production hardening
+- Stellar DEX AMM liquidity integration (Phase 3)
+- Marketplace protocol fee collection (`fee_bps` / `fee_recipient`)
+
+---
+
+## [0.7.0] - 2026-12-08
+
+### Added
+- **Smart Contracts (`marketplace`, `credit_registry`)**: Multi-asset SAC payment support (`AssetType`), O(1) `credit_id` reverse lookup, paginated seller offers, `list_verifiers_paginated`, and expanded `merge_credits` / cleanup test coverage
+- **API (`api/`)**: Retirement certificate PDF download endpoints, ISO-3166 geography validation, webhook HMAC signature & retry header documentation, webhook IP allowlist, JWT introspection, and MRV oracle health/status endpoints
+- **Frontend (`frontend/`)**: WCAG 2.1 AA accessibility ESLint rules (`@angular-eslint/template`), automated accessibility audit CI gate, and PDF blob certificate download tests
+- **CI/CD & DevOps**: Smart path-filtered Stellar Testnet deployment with manual `workflow_dispatch`, shared WASM build caching, docs-drift guard (`docs/CLAIMS_AUDIT.md`), `docker-compose.yml` local stack, and automated `scripts/deploy-testnet.sh` + smoke tests
+
+### Fixed & Changed
+- Resolved API e2e test/lint issues (`RolesGuard`, `CacheService` DI, webhook rotation DLQ specs) and security audit advisories across API, frontend, and contracts
+- Cleaned up repository root by archiving internal batch reports into `docs/reports/` and removing stale `TODO.md`
+- Fixed broken documentation links in `README.md` and `docs/README.md`, and indexed all architecture, contract benchmark, ops, and accessibility guides
 
 ---
 

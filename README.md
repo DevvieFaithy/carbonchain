@@ -1,6 +1,12 @@
 # CarbonChain 🌿
 
+[![CI/CD](https://github.com/DevvieFaithy/carbonchain/actions/workflows/ci.yml/badge.svg)](https://github.com/DevvieFaithy/carbonchain/actions/workflows/ci.yml)
+[![Built on Stellar](https://img.shields.io/badge/Built%20on-Stellar%20Soroban-7D00FF)](https://stellar.org/soroban)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Transparent, tamper-proof carbon credit registry and marketplace built on the Stellar network.
+
+[Architecture](docs/architecture.md) · [Smart Contracts](#smart-contracts) · [Quick Start](QUICK_START.md) · [API Reference](#api-reference) · [Documentation Index](docs/README.md) · [Security](SECURITY.md)
 
 CarbonChain is a Soroban-native platform for issuing, trading, and retiring tokenized carbon credits. It enables smart contracts to enforce real-world climate accountability — verifier multi-sig, MRV oracle integration, and permanent on-chain retirement receipts — in a trust-minimized way.
 
@@ -79,19 +85,19 @@ contract.retire(&buyer, &credit_id, &String::from_str(&env, "2024 Scope 3 offset
 
 ---
 
-## CLI Example
+## Testnet Deployment & Smoke Testing
 
-See the complete issuance, trading, and retirement workflow:
+Deploy all four Soroban contracts to Stellar Testnet and run end-to-end contract smoke tests:
 
 ```bash
-# Run bash demo
-./examples/cli_example.sh
+# Deploy contracts to Stellar Testnet (writes scripts/contract-ids.testnet.json)
+./scripts/deploy-testnet.sh
 
-# Or run Rust example
-cargo run --example cli_example
+# Run automated contract smoke tests against deployed Testnet contracts
+./scripts/smoke-test-contracts.sh
 ```
 
-See `docs/guides/DOCTOR_COMMAND.md` for CLI environment diagnostics.
+Automated Testnet deployments also run via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on contract changes or manual `workflow_dispatch`.
 
 ---
 
@@ -472,35 +478,43 @@ See `docs/guides/DOCTOR_COMMAND.md` for complete documentation.
 
 ## Documentation
 
-### Getting Started
+### Getting Started & Architecture
 
-- `QUICK_START.md` — Quick reference with examples
-- `CONTRIBUTING.md` — Contribution guidelines (Stellar Wave)
-- `CHANGELOG.md` — Version history
+- [`docs/README.md`](docs/README.md) — Complete documentation index
+- [`docs/architecture.md`](docs/architecture.md) — System design, smart contract interactions, and data flows
+- [`QUICK_START.md`](QUICK_START.md) — Fast local setup and usage examples
+- [`WINDOWS_SETUP.md`](WINDOWS_SETUP.md) — Windows development setup guide
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — Contribution guidelines and PR standards
+- [`CHANGELOG.md`](CHANGELOG.md) — Release history and milestones
+- [`docs/CLAIMS_AUDIT.md`](docs/CLAIMS_AUDIT.md) — Evidence-backed implementation audit
+
+### Smart Contracts
+
+- [`docs/contracts/storage-layout.md`](docs/contracts/storage-layout.md) — Soroban storage keys and TTL policies
+- [`docs/contracts/gas-benchmarks.md`](docs/contracts/gas-benchmarks.md) — Contract CPU/memory resource benchmarks
 
 ### Feature Documentation
 
-- `docs/features/ERROR_CODES_REFERENCE.md` — Stable API error codes
-- `docs/features/SEP10_AUTH.md` — SEP-10 Freighter authentication
-- `docs/features/ANCHOR_INFO_DISCOVERY.md` — stellar.toml parsing and caching
-- `docs/features/METADATA_CACHE.md` — TTL-based metadata caching
-- `docs/features/REQUEST_ID_PROPAGATION.md` — UUID request tracing
-- `docs/features/RETRY_BACKOFF.md` — Retry and backoff strategies
-- `docs/features/WEBHOOK_MONITOR.md` — MRV oracle webhook monitoring
-- `docs/features/TRANSACTION_STATE_TRACKER.md` — Credit lifecycle state machine
-- `docs/features/STATUS_MONITOR.md` — Verifier node health monitoring
-- `docs/features/ROUTING_STRATEGY.md` — DEX routing strategy
-- `docs/features/LOGGING.md` — Logging system
-- `docs/features/DOMAIN_VALIDATION.md` — Domain validation for anchors
+- [`docs/features/ERROR_CODES_REFERENCE.md`](docs/features/ERROR_CODES_REFERENCE.md) — Stable contract and API error codes
+- [`docs/features/SEP10_AUTH.md`](docs/features/SEP10_AUTH.md) — SEP-10 Freighter wallet authentication
+- [`docs/features/ANCHOR_INFO_DISCOVERY.md`](docs/features/ANCHOR_INFO_DISCOVERY.md) — `stellar.toml` parsing and caching
+- [`docs/features/METADATA_CACHE.md`](docs/features/METADATA_CACHE.md) — TTL-based metadata caching
+- [`docs/features/REQUEST_ID_PROPAGATION.md`](docs/features/REQUEST_ID_PROPAGATION.md) — UUID request tracing
+- [`docs/features/RETRY_BACKOFF.md`](docs/features/RETRY_BACKOFF.md) — Retry and backoff strategies
+- [`docs/features/WEBHOOK_MONITOR.md`](docs/features/WEBHOOK_MONITOR.md) — MRV oracle webhook monitoring
+- [`docs/features/TRANSACTION_STATE_TRACKER.md`](docs/features/TRANSACTION_STATE_TRACKER.md) — Credit lifecycle state machine
+- [`docs/features/STATUS_MONITOR.md`](docs/features/STATUS_MONITOR.md) — Verifier node health monitoring
+- [`docs/features/ROUTING_STRATEGY.md`](docs/features/ROUTING_STRATEGY.md) — Marketplace routing strategy
+- [`docs/features/LOGGING.md`](docs/features/LOGGING.md) — Structured logging system
+- [`docs/features/DOMAIN_VALIDATION.md`](docs/features/DOMAIN_VALIDATION.md) — Domain validation for anchors
+- [`docs/features/ACCESSIBILITY.md`](docs/features/ACCESSIBILITY.md) — WCAG 2.1 AA accessibility standards
 
-### Guides
+### Guides & Operations
 
-- `docs/guides/DOCTOR_COMMAND.md` — CLI diagnostics
-- `docs/guides/CONTRIBUTING.md` — Contribution guidelines
-- `docs/guides/ERROR_IMPLEMENTATION_GUIDE.md` — Error handling guide
-- `docs/guides/RETRY_QUICK_REFERENCE.md` — Retry patterns quick reference
-
-See `docs/README.md` for the complete documentation index.
+- [`docs/guides/A11Y_DEVELOPER_GUIDE.md`](docs/guides/A11Y_DEVELOPER_GUIDE.md) — Angular accessibility developer guide
+- [`docs/ops/redis-ha.md`](docs/ops/redis-ha.md) — Redis high-availability operations
+- [`docs/ops/secrets-management.md`](docs/ops/secrets-management.md) — Secrets management and key hygiene
+- [`docs/performance/baseline.md`](docs/performance/baseline.md) — Load testing and performance baselines
 
 ---
 
